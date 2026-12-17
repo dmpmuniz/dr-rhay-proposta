@@ -1,0 +1,5 @@
+Fraunces (Copyright 2018 The Fraunces Project Authors, https://github.com/undercasetype/Fraunces)
+Inter (Copyright 2016 The Inter Project Authors, https://github.com/rsms/inter)
+
+Ambas licenciadas sob a SIL Open Font License, Version 1.1: https://openfontlicense.org
+Arquivos obtidos do Google Fonts (subconjunto latino, woff2), sem modificações.

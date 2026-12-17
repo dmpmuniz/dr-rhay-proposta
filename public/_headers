@@ -1,0 +1,7 @@
+# Cloudflare Pages (ignorado pelo GitHub Pages). Sem regra de cache em /assets: o padrão do Cloudflare revalida, então CSS/JS novos chegam junto com o HTML novo.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

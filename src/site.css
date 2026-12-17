@@ -1,0 +1,143 @@
+/* Fontes hospedadas no site (subconjunto latino, SIL OFL: assets/fonts/OFL.txt) */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('../fonts/fraunces.woff2') format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 400; font-display: swap; src: url('../fonts/fraunces-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300 600; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 2px solid #B05E3C; /* terracota original: 3:1+ sobre areia e verde (contraste de não-texto) */
+    outline-offset: 2px;
+  }
+
+  /* trava a rolagem da página com o modal aberto */
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog { margin: auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+/* Peças repetidas da página: mudar aqui muda em todo lugar */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full bg-terracotta px-6 py-3.5 font-medium text-sand-light shadow-lg shadow-black/20 transition-colors hover:bg-terracotta-hover;
+  }
+  .kicker { @apply text-xs font-semibold uppercase tracking-[0.22em] text-terracotta; }
+  .tag { @apply inline-block rounded-full bg-terracotta-soft px-3 py-1 text-xs font-semibold text-terracotta; }
+
+  .card { @apply rounded-2xl border border-forest/10 bg-sand-light p-6 transition-colors hover:border-terracotta/40; }
+  .card-title { @apply mb-2 flex items-center gap-2.5 font-serif text-xl text-forest; }
+  .card-text { @apply text-sm leading-relaxed text-graphite/75; }
+
+  .check-list { @apply space-y-2.5 pt-2 text-sm text-graphite/85; }
+  .check-list li { @apply flex items-start gap-2.5; }
+  .check-list svg { @apply mt-0.5 h-4 w-4 shrink-0 text-terracotta; }
+
+  .pill {
+    @apply rounded-full px-4 py-1.5 text-xs font-medium text-sand/75 transition-all hover:text-sand aria-pressed:bg-sand aria-pressed:text-forest aria-pressed:shadow-sm aria-pressed:hover:text-forest;
+  }
+  .photo-tag {
+    @apply pointer-events-none absolute top-4 z-10 flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-md;
+  }
+
+  .pillar-tab {
+    @apply rounded-2xl border border-forest/10 bg-sand-light p-4 text-left font-serif text-lg leading-snug text-forest transition-all hover:border-forest/30 aria-pressed:border-forest aria-pressed:bg-forest aria-pressed:text-sand aria-pressed:shadow-md;
+  }
+  .pillar-icon { @apply mb-2.5 block h-5 w-5 text-sage group-aria-pressed:text-terracotta-light; }
+  .pillar-panel { @apply grid items-center gap-8 rounded-3xl border border-forest/10 bg-sand-light p-6 shadow-sm sm:p-10 lg:grid-cols-12; }
+  .pillar-panel[hidden] { display: none; }
+  .pillar-aside { @apply space-y-4 rounded-2xl bg-forest p-6 text-sand lg:col-span-5; }
+
+  .step { @apply space-y-4 rounded-3xl border border-sand/15 bg-forest-soft/70 p-7; }
+  .step-number { @apply block font-serif text-3xl text-terracotta-light; }
+
+  .faq { @apply overflow-hidden rounded-2xl border border-forest/10 bg-sand-light; }
+  .faq summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-medium text-forest [&::-webkit-details-marker]:hidden;
+  }
+  .faq summary svg { @apply h-5 w-5 shrink-0 text-terracotta transition-transform duration-300 group-open:rotate-45; }
+  .faq p { @apply px-6 pb-5 text-sm leading-relaxed text-graphite/75; }
+
+  .field-label { @apply mb-2 block text-xs font-semibold uppercase tracking-wider text-forest/80; }
+  .chip {
+    @apply cursor-pointer rounded-xl border border-forest/15 bg-white px-3 py-2.5 text-xs font-medium text-forest transition-all hover:border-forest/40 has-[:checked]:border-forest has-[:checked]:bg-forest has-[:checked]:text-sand has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#B05E3C];
+  }
+}
+
+/* Textura e card interativo do hero */
+.grain-bg {
+  background-image: radial-gradient(rgba(244, 239, 230, 0.05) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+.tilt-scene { perspective: 1100px; }
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --pos (0–100%) é a única variável do slider; o main.js só muda ela */
+.dual-compare {
+  --pos: 68%;
+  user-select: none;
+  touch-action: pan-y;
+}
+.dual-top-layer {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  transition: clip-path 0.08s linear;
+}
+.dual-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  z-index: 20;
+  width: 2px;
+  background: rgba(244, 239, 230, 0.9);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.dual-compare.smooth-anim .dual-top-layer { transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.dual-compare.smooth-anim .dual-divider { transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+.dual-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: #F4EFE6;
+  color: #1B2618;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  border: 2px solid #B05E3C;
+}
+/* range transparente por cima da foto: arrastar em qualquer ponto; o foco aparece na alça */
+.dual-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 30;
+}
+.dual-compare:has(.dual-range:focus-visible) .dual-handle {
+  outline: 3px solid #F4EFE6;
+  outline-offset: 3px;
+}
