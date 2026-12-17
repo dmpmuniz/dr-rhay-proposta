@@ -29,7 +29,7 @@ functions/              # reservado: Cloudflare Pages Functions (Fase 2)
 
 - `npm install` uma vez (só dev: Tailwind CLI e lucide-static).
 - `npm run build:css`: **rode sempre que mudar classes** em HTML/JS ou `src/site.css`, e commite `public/assets/css/site.css`.
-- `npm test`: testes da mensagem do WhatsApp (rodam também no CI do GitHub Pages).
+- `npm test`: testes da mensagem do WhatsApp (rodam também no CI do GitHub Pages, em Node 24).
 - `npm run serve`: http://localhost:8080 servindo `public/`.
 
 ## Regras do projeto
